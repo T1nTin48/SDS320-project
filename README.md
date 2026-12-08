@@ -37,7 +37,7 @@ All five open geospatial datasets were projected in `EPSG:2056`:
 ## How to Run
 1. Click the **Open in Colab** badge at the top of `sds320-kreis11-surface-sealing.ipynb` (or run locally in Jupyter with Python ≥ 3.10).
 2. Install dependencies: `torch`, `segmentation-models-pytorch`, `rasterio`, `albumentations`, `numpy`.
-3. Place the prepared input archive (`result_V4.zip` containing the 1 m Kreis 9 and Kreis 11 GeoTIFFs) in the working directory and run all cells from top to bottom.
+3. Download the prepared input archive [`result_V4.zip` ((https://drive.switch.ch/index.php/s/smnm4858Rkk8dMj)) (containing the 1 m Kreis 9 and Kreis 11 GeoTIFFs), place it in the working directory (or upload it to the Colab session), and run all cells from top to bottom.
 
 ## Key Results
 * **Model Generalization (Kreis 11):** Strong agreement with the official cadaster (`F1 = 0.895`, `IoU = 0.809`).
