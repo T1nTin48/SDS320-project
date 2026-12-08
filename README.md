@@ -12,10 +12,13 @@ This project quantifies impervious surface sealing and urban greening in Zürich
 How did impervious surface sealing and urban green cover change in Zürich Kreis 11 between 2013 and 2024, and how do these changes differ between existing residential zones and former industrial transformation areas?
 
 ## Data Sources
-* **SWISSIMAGE Orthophotos (2013 & 2024):** swisstopo (via GEO Portal / Open Data), RGB aerial imagery resampled to 1.0 m resolution (`EPSG:2056`).
-* **Amtliche Vermessung (AV, 2013 & 2024):** Canton of Zurich GIS-Browser, cadastral land-cover polygons rasterized into binary ground-truth masks (`0 = sealed`, `1 = unsealed`, `255 = NoData`) and used for urban/transport area masking.
-* **Kommunale Nutzungsplanung (Zonenplan):** City of Zurich Open Data, municipal zoning polygons (`Wohnzonen`, `Zentrumszonen`, `Industrie-/Gewerbezonen`).
-* **Baumkataster Zürich:** City of Zurich Open Data, public tree canopy inventory used to separate ground-level greening from canopy overhang.
+All five open geospatial datasets were projected in `EPSG:2056`:
+
+- **Orthophotos (swisstopo):** RGB SWISSIMAGE 10 scenes from 2013 and 2024, resampled to 1.0 m resolution (Bundesamt für Landestopografie swisstopo, 2024).
+- **Cadastral Land Cover (Stadt Zürich):** Official vector datasets *Amtliche Vermessungsdaten Stadt Zürich* (2013 & 2024), rasterized to 1.0 m binary ground-truth masks (`0 = impervious/sealed`, `1 = pervious/water`, `255 = NoData/outside boundaries`) and used for urban/transport area masking (Stadt Zürich, 2014, 2024).
+- **Municipal Building Zones (KGK-CGC):** Harmonized vector zoning layers *Geodaten Bauzonen Schweiz* (2012 & 2022) to distinguish unchanged building zones from rezoned parcels (Konferenz der kantonalen Geoinformations- und Katasterstellen, 2022).
+- **District Boundaries (Stadt Zürich):** Administrative district polygons defining Kreis 9 (training/validation) and Kreis 11 (testing) (Stadt Zürich, 2025).
+- **Tree Cadaster (Grün Stadt Zürich):** Point vector layer with planting years of municipal trees to quantify lateral crown expansion (Stadt Zürich, 2026).
 
 *Note: Raw GeoTIFF rasters are excluded from this repository due to file size limits and can be obtained via the public portals listed above.*
 
