@@ -6,7 +6,7 @@
 ---
 
 ## Short Summary
-This project quantifies impervious surface sealing and urban greening in Zürich's fast-growing Kreis 11, which contains Affoltern, Oerlikon, Seebach between 2013 and 2024. With the usage of a U-Net semantic segmentation model trained on neighbouring Kreis 9 and post-processed in QGIS, I evaluate net surface sealing changes across different municipal zoning categories.
+This project quantifies impervious surface sealing and urban greening in Zürich's fast-growing Kreis 11, which contains Affoltern, Oerlikon and Seebach between 2013 and 2024. With the usage of a U-Net semantic segmentation model trained on neighbouring Kreis 9 and post-processed in QGIS, I evaluate net surface sealing changes across different municipal zoning categories.
 
 ## Research Question
 How did impervious surface sealing and urban green cover change in Zürich Kreis 11 between 2013 and 2024, and how do these changes differ between existing residential zones and former industrial transformation areas?
@@ -20,7 +20,7 @@ All five open geospatial datasets were projected in `EPSG:2056`:
 - **District Boundaries (Stadt Zürich):** Administrative district polygons defining Kreis 9 (training/validation) and Kreis 11 (testing) (Stadt Zürich, 2025).
 - **Tree Cadaster (Grün Stadt Zürich):** Point vector layer with planting years of municipal trees to quantify lateral crown expansion (Stadt Zürich, 2026).
 
-*Note: Raw GeoTIFF rasters are excluded from this repository due to file size limits and can be obtained via the public portals listed above.*
+*Note: Large GeoTIFF rasters are excluded from this repository due to GitHub file size limits. Original datasets can be obtained via the public portals listed above, while the preprocessed 1.0 m input archive (`result_V4.zip`) is directly available on [SWITCHdrive](https://drive.switch.ch/index.php/s/smnm4858Rkk8dMj) (see How to Run).*
 
 ## Methods
 1. **Preprocessing (QGIS):** Reprojection to `EPSG:2056`, resampling orthophotos to 1.0 m, and rasterizing AV polygons into binary masks.
@@ -37,7 +37,7 @@ All five open geospatial datasets were projected in `EPSG:2056`:
 ## How to Run
 1. Click the **Open in Colab** badge at the top of `sds320-kreis11-surface-sealing.ipynb` (or run locally in Jupyter with Python ≥ 3.10).
 2. Install dependencies: `torch`, `segmentation-models-pytorch`, `rasterio`, `albumentations`, `numpy`.
-3. Download the prepared input archive [`result_V4.zip` ((https://drive.switch.ch/index.php/s/smnm4858Rkk8dMj)) (containing the 1 m Kreis 9 and Kreis 11 GeoTIFFs), place it in the working directory (or upload it to the Colab session), and run all cells from top to bottom.
+3. Download the prepared input archive [`result_V4.zip`](https://drive.switch.ch/index.php/s/smnm4858Rkk8dMj) (containing the 1 m Kreis 9 and Kreis 11 GeoTIFFs), place it in the working directory (or upload it to the Colab session), and run all cells from top to bottom.
 
 ## Key Results
 * **Model Generalization (Kreis 11):** Strong agreement with the official cadaster (`F1 = 0.895`, `IoU = 0.809`).
