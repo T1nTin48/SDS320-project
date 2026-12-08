@@ -6,10 +6,10 @@
 ---
 
 ## Short Summary
-This project quantifies impervious surface sealing and urban greening in Zürich's fast-growing District 11 (Affoltern, Oerlikon, Seebach) between 2013 and 2024. Using a U-Net semantic segmentation model trained on neighbouring Kreis 9 and post-processed in QGIS, I evaluate net surface sealing changes across different municipal zoning categories.
+This project quantifies impervious surface sealing and urban greening in Zürich's fast-growing Kreis 11, which contains Affoltern, Oerlikon, Seebach between 2013 and 2024. With the usage of a U-Net semantic segmentation model trained on neighbouring Kreis 9 and post-processed in QGIS, I evaluate net surface sealing changes across different municipal zoning categories.
 
 ## Research Question
-How did impervious surface sealing and urban green cover change in Zürich Kreis 11 between 2013 and 2024, and how do these changes differ between existing residential zones and former industrial transformation areas (Neu-Oerlikon / Leutschenbach)?
+How did impervious surface sealing and urban green cover change in Zürich Kreis 11 between 2013 and 2024, and how do these changes differ between existing residential zones and former industrial transformation areas?
 
 ## Data Sources
 * **SWISSIMAGE Orthophotos (2013 & 2024):** swisstopo (via GEO Portal / Open Data), RGB aerial imagery resampled to 1.0 m resolution (`EPSG:2056`).
@@ -46,4 +46,4 @@ How did impervious surface sealing and urban green cover change in Zürich Kreis
 * Slight variations in seasonal lighting and shadows between 2013 and 2024 flights can introduce minor pixel-level uncertainty.
 
 ## AI Use Declaration
-AI assistance (ChatGPT / Gemini) was used during this project for debugging PyTorch/Rasterio code, structuring the notebook documentation, and refining English phrasing in the report and README. All spatial analyses, model training runs, GIS post-processing steps, and interpretations were executed and verified by the author.
+AI tools (ChatGPT / Gemini) assisted in structuring and refactoring the PyTorch training and inference pipeline (sliding-window tiling, Hanning blending, relative pathlib paths), debugging raster dimension mismatches, and refining the structure and English phrasing of the presentation, report, and repository documentation. All data processing, model training runs, GIS post-processing steps, spatial intersections, and result verifications were executed and validated independently by the author. All AI-assisted content was critically reviewed, and I take full responsibility for the final work.
